@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>輸送エクスペディ | 輸送サービス</title>
+<title>輸送エクスペディ | 中間追跡サービス</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#eaf6ff,#fff 55%);color:#17324a;padding-bottom:92px}
 .wrap{max-width:520px;margin:auto;padding:16px}
@@ -24,56 +24,32 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;
 .timeline{margin-top:14px}.event{display:grid;grid-template-columns:24px 1fr;gap:10px;position:relative;padding:0 0 18px}.event:before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:#cfeaf8}.event:last-child:before{display:none}
 .dot{width:24px;height:24px;border-radius:50%;background:#d7edf8;border:4px solid #fff;box-shadow:0 0 0 2px #b9dff2;z-index:1}.event.done .dot{background:#ffd93d}.event.now .dot{background:#19a7e8}
 .code{font-size:24px;font-weight:950;letter-spacing:.08em;text-align:center;background:#fff8cf;border:2px dashed #ffd93d;border-radius:16px;padding:14px;word-break:break-all}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(500px,calc(100% - 20px));background:rgba(255,255,255,.96);border:1px solid #dceef8;border-radius:22px;box-shadow:0 10px 30px rgba(0,70,110,.18);display:grid;grid-template-columns:repeat(5,1fr);padding:7px;z-index:10}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(500px,calc(100% - 20px));background:rgba(255,255,255,.96);border:1px solid #dceef8;border-radius:22px;box-shadow:0 10px 30px rgba(0,70,110,.18);display:grid;grid-template-columns:repeat(3,1fr);padding:7px;z-index:10}
 nav button{background:transparent;padding:9px 1px;border-radius:15px;font-size:12px;white-space:nowrap}nav button.on{background:#ffd93d;color:#17324a}
 .check{display:flex;gap:9px;align-items:center;background:#f7fcff;border:1px solid #dceef8;border-radius:14px;padding:12px;margin-top:10px;font-weight:800}.check input{width:22px;min-height:22px}
 img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
 @media(max-width:390px){.row,.grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(3,1fr)}nav button{font-size:11px}.wrap{padding:12px}}
 </style></head><body><div class="wrap">
-<header><div class="logo">輸送<span>エクスペディ</span></div><div class="badge">輸送サービス</div></header>
+<header><div class="logo">輸送<span>エクスペディ</span></div><div class="badge">中間追跡業者</div></header>
 
 <section id="page-home" class="page on">
- <div class="hero"><h1>送る。追える。<br>ぜんぶスマホで。</h1><p>輸送エクスペディが輸送し、配送業者「快速发货」へ引き渡します。輸送から配達完了まで、すべての状況を一続きで追跡できます。荷急運輸でも同じ追跡コードで追えます。</p></div>
- <div class="card"><h2>何をしますか？</h2><p class="guide">荷物を送るなら「発送申込」、送った荷物を見るなら「追跡」を選んでください。</p>
- <div class="grid"><button class="primary" onclick="showPage('ship')">📦 発送申込</button><button class="blue" onclick="showPage('track')">🔎 追跡する</button><button onclick="showPage('price')">💴 料金表</button><button onclick="showPage('account')">👤 アカウント</button></div></div>
- <div class="card"><h2>使い方</h2><div class="steps"><div class="step on">1<br>情報入力</div><div class="step">2<br>料金確認</div><div class="step">3<br>番号発行</div><div class="step">4<br>追跡</div></div><p class="small">輸送エクスペディ：①輸送受託 ②輸送先確定 ③輸送中 ④輸送完了 ⑤配送業者に引渡し。その後は配送業者「快速发货」：①集荷 ②送货中（配達） ③完了（完成）。追跡コードはWQPUER＋数字9桁で、荷急運輸でも追えます。</p></div>
+ <div class="hero"><h1>輸送の途中を、<br>一続きで追える。</h1><p>輸送エクスペディは中間追跡業者です。ここから発送はできません。荷急運輸で発送された荷物が「輸送中」になると輸送業者は輸送エクスペディに変更され、新しい追跡番号（WQPUER＋数字9桁）が自動で作成されます。</p></div>
+ <div class="card"><h2>何をしますか？</h2><p class="guide">追跡番号（WQPUER／配送業者コードKSFD）を入力して、状況を確認してください。新しい追跡番号は画面に表示され、メールでも送信されます。</p>
+ <div class="grid"><button class="primary" onclick="showPage('track')">🔎 追跡する</button><button class="blue" onclick="showPage('account')">👤 アカウント</button></div></div>
+ <div class="card"><h2>流れ</h2><div class="steps"><div class="step on">荷急運輸<br>発送</div><div class="step">輸送中<br>WQPUER発行</div><div class="step">輸送完了<br>引渡し</div><div class="step">快速发货<br>配達</div></div>
+ <p class="small">輸送エクスペディ：①輸送受託 ②輸送先確定 ③輸送中 ④輸送完了 ⑤配送業者に引渡し。引渡しが完了すると配送業者の追跡コード（KSFD＋数字9桁）が表示され、メールでも送信されます。その後は配送業者「快速发货」：①集荷 ②送货中（配達） ③完了（完成）。快速发货も追跡のみで、発送はできません。追跡は荷急運輸でもできます。</p></div>
 </section>
 
-<section id="page-ship" class="page">
- <div class="card"><h2>発送申込</h2><p class="guide">①荷物 → ②発送元 → ③お届け先 の順に入力してください。料金は入力に合わせて自動計算します。</p>
- <h3>① 荷物の情報</h3>
- <label>品名</label><input id="item" placeholder="例：本、衣類、食品">
- <div class="row"><div><label>サイズ</label><select id="size" onchange="calc()"><option value="S">S（60サイズまで）</option><option value="M" selected>M（80サイズまで）</option><option value="L">L（100サイズまで）</option><option value="LL">LL（120サイズまで）</option></select></div>
- <div><label>重さ</label><select id="weight" onchange="calc()"><option value="1">2kgまで</option><option value="2">5kgまで</option><option value="3">10kgまで</option><option value="4">15kgまで</option></select></div></div>
- <label>お届けエリア</label><select id="area" onchange="calc()"><option value="near">近距離</option><option value="kanto" selected>関東・中部</option><option value="wide">関西・東北・北陸</option><option value="far">中国・四国・九州・北海道</option><option value="remote">沖縄・離島</option></select>
- <label class="check"><input type="checkbox" id="express" onchange="calc()">速達（+350円）</label>
- <label class="check"><input type="checkbox" id="fragile" onchange="calc()">われもの注意（+100円）</label>
- <h3>② 発送元</h3><div class="row"><div><label>お名前</label><input id="fromName" placeholder="発送する人"></div><div><label>郵便番号</label><input id="fromZip" inputmode="numeric" placeholder="123-4567"></div></div>
- <label>住所</label><input id="fromAddr" placeholder="都道府県・市区町村・番地">
- <h3>③ お届け先</h3><div class="row"><div><label>お名前</label><input id="toName" placeholder="受け取る人"></div><div><label>郵便番号</label><input id="toZip" inputmode="numeric" placeholder="123-4567"></div></div>
- <label>住所</label><input id="toAddr" placeholder="都道府県・市区町村・番地">
- <label>メモ（任意）</label><textarea id="memo" placeholder="置き配希望など"></textarea>
- <label>メールアドレス（任意・追跡コード送付用）</label><input id="shipEmail" type="email" placeholder="you@example.com">
- <div class="card" style="box-shadow:none"><div class="small" id="feeDetail"></div><div class="price" id="fee">¥0</div></div>
- <button class="primary" style="width:100%" onclick="submitShip()">この内容で申し込む</button><div id="shipMsg" class="msg"></div></div>
-</section>
 
 <section id="page-track" class="page">
- <div class="card"><h2>荷物の追跡</h2><p class="guide">追跡番号を入力してください。申込した荷物は下の一覧からも開けます。</p>
- <label>追跡番号</label><input id="trackCode" placeholder="WQPUER000000000" style="text-transform:uppercase">
+ <div class="card"><h2>荷物の追跡（中間追跡）</h2><p class="guide">輸送エクスペディの追跡番号（WQPUER＋数字9桁）または配送業者「快速发货」のコード（KSFD＋数字9桁）を入力してください。ここから発送はできません。</p>
+ <label>追跡番号</label><input id="trackCode" placeholder="WQPUER000000000 / KSFD000000000" style="text-transform:uppercase">
+ <label>メールアドレス（任意・新しい追跡番号の送付先）</label><input id="trackEmail" type="email" placeholder="you@example.com" autocomplete="email">
  <button class="blue" style="width:100%;margin-top:12px" onclick="searchTrack()">追跡する</button><div id="trackMsg" class="msg"></div>
  <div id="trackResult"></div></div>
- <div class="card"><h2>申込した荷物</h2><div id="parcelList"></div></div>
+ <div class="card"><h2>この端末で追跡した荷物</h2><div id="parcelList"></div></div>
 </section>
 
-<section id="page-price" class="page">
- <div class="card"><h2>料金表</h2><p class="guide">基本料金はサイズとお届けエリアで決まります。重さ・速達・われもの注意は追加料金です。</p>
- <table><tr><th>サイズ</th><th>近距離</th><th>関東・中部</th><th>遠距離</th></tr>
- <tr><td>S</td><td>¥650</td><td>¥780</td><td>¥980〜</td></tr><tr><td>M</td><td>¥800</td><td>¥950</td><td>¥1,180〜</td></tr>
- <tr><td>L</td><td>¥1,000</td><td>¥1,180</td><td>¥1,450〜</td></tr><tr><td>LL</td><td>¥1,250</td><td>¥1,450</td><td>¥1,780〜</td></tr></table>
- <h3>追加料金</h3><table><tr><td>5kgまで</td><td>+¥150</td></tr><tr><td>10kgまで</td><td>+¥350</td></tr><tr><td>15kgまで</td><td>+¥600</td></tr><tr><td>速達</td><td>+¥350</td></tr><tr><td>われもの注意</td><td>+¥100</td></tr></table>
- <button class="primary" style="width:100%;margin-top:16px" onclick="showPage('ship')">料金を計算して申し込む</button></div>
-</section>
 
 <section id="page-account" class="page">
  <div class="card"><h2>アカウント作成</h2><p class="guide">ニックネーム・メールアドレス・パスワードを入力すると、認証コードをメールで送ります。コードは画面に表示されません。</p>
@@ -98,17 +74,13 @@ img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
 
 <nav>
 <button data-nav="home" class="on" onclick="showPage('home')">ホーム</button>
-<button data-nav="ship" onclick="showPage('ship')">発送申込</button>
 <button data-nav="track" onclick="showPage('track')">追跡</button>
-<button data-nav="price" onclick="showPage('price')">料金表</button>
 <button data-nav="account" onclick="showPage('account')">アカウント</button>
 </nav>
 
 <script>
 const GAS_URL='https://script.google.com/macros/s/AKfycbxLj77EG5YHf1d--ONsfyz1t_ZEkiFQta4HvF76bQGggmYNqjTXGD7SYGVJylhsjMH7IQ/exec';
 const $=id=>document.getElementById(id);
-const BASE={S:{near:650,kanto:780,wide:900,far:980,remote:1350},M:{near:800,kanto:950,wide:1080,far:1180,remote:1600},L:{near:1000,kanto:1180,wide:1330,far:1450,remote:1950},LL:{near:1250,kanto:1450,wide:1630,far:1780,remote:2350}};
-const WEIGHT={1:0,2:150,3:350,4:600};
 const STATUS=[
 ['輸送エクスペディ','輸送受託','輸送エクスペディが輸送を受託しました',0],
 ['輸送エクスペディ','輸送先確定','輸送先が確定しました',60],
@@ -118,52 +90,90 @@ const STATUS=[
 ['快速发货','集荷','快速发货が荷物を集荷しました',1260],
 ['快速发货','送货中（配達）','快速发货が配達しています',1440],
 ['快速发货','完了（完成）','配達が完了しました',1560]];
+/* 元コードから決定的に生成（荷急運輸側と同じ方式） */
+function derivedCode(prefix,seed){let h=2166136261;const s=prefix+":"+String(seed).toUpperCase();
+ for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
+ h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;
+ return prefix+String((h>>>0)%1000000000).padStart(9,'0');}
+function ksfdCode(wq){return derivedCode('KSFD',wq);}
+function savedMail(){const a=JSON.parse(localStorage.getItem('hakospeedAccount')||'null');
+ return localStorage.getItem('hakospeedMail')||(a&&a.email)||'';}
+function mailBoxHtml(code,kind,label){
+ return '<div style="margin-top:10px"><label>'+esc(label)+'をメールで受け取る</label>'
+ +'<input type="email" id="mail-'+esc(code)+'" placeholder="you@example.com" value="'+esc(savedMail())+'">'
+ +'<button class="blue" style="width:100%;margin-top:8px" onclick="mailCode(\''+code+'\',\''+kind+'\')">メールで送信</button>'
+ +'<div id="mailmsg-'+esc(code)+'" class="msg"></div></div>';}
+async function sendTrackCodeMail(code,kind,email,auto){
+ const msgEl=document.getElementById('mailmsg-'+code);
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email||'')){if(msgEl&&!auto)msg('mailmsg-'+code,'メールアドレスを入力してください。','err');return false;}
+ const sentKey='trackmail_sent_'+code+'_'+email;
+ if(auto&&localStorage.getItem(sentKey))return true;
+ localStorage.setItem('hakospeedMail',email);
+ if(msgEl)msg('mailmsg-'+code,'メールを送信しています…');
+ try{const r=await gasGet({action:'sendTrackCode',email:email,code:code,kind:kind||''});
+  if(r&&r.ok){localStorage.setItem(sentKey,'1');if(msgEl)msg('mailmsg-'+code,'追跡番号 '+code+' をメールで送信しました。');return true;}
+  throw new Error('send failed');
+ }catch(e){if(msgEl)msg('mailmsg-'+code,'メール送信に失敗しました。通信を確認して、もう一度お試しください。','err');return false;}}
+/* 表示された新コードは、メール欄に入力があれば自動送信（同じコード・宛先は1回だけ） */
+function autoMailNewCodes(){
+ document.querySelectorAll('[data-auto-mail]').forEach(el=>{
+  const code=el.dataset.autoMail,kind=el.dataset.mailKind||'';
+  const input=document.getElementById('mail-'+code);
+  const email=(input&&input.value.trim())||savedMail();
+  if(email)sendTrackCodeMail(code,kind,email,true);});}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='page-'+p));document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('on',x.dataset.nav===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='track')renderParcels();}
 function msg(id,text,type){const e=$(id);e.textContent=text;e.className='msg '+(type||'ok');}
 function parcels(){try{return JSON.parse(localStorage.getItem('hakospeedParcels')||'[]')}catch(e){return[]}}
 function saveParcels(p){localStorage.setItem('hakospeedParcels',JSON.stringify(p));}
-function feeValue(){return BASE[$('size').value][$('area').value]+WEIGHT[$('weight').value]+($('express').checked?350:0)+($('fragile').checked?100:0);}
-function calc(){const f=feeValue();$('fee').textContent='¥'+f.toLocaleString();$('feeDetail').textContent='基本料金 ¥'+BASE[$('size').value][$('area').value].toLocaleString()+' ／ 重さ +¥'+WEIGHT[$('weight').value].toLocaleString()+' ／ 速達 +¥'+($('express').checked?350:0)+' ／ われもの +¥'+($('fragile').checked?100:0);}
-function makeCode(){let c;do{c='WQPUER'+String(Math.floor(Math.random()*1000000000)).padStart(9,'0');}while(parcels().some(p=>p.code===c));return c;}
-async function submitShip(){
- const req=[['item','品名'],['fromName','発送元のお名前'],['fromAddr','発送元の住所'],['toName','お届け先のお名前'],['toAddr','お届け先の住所']];
- for(const [id,label] of req){if(!$(id).value.trim())return msg('shipMsg',label+'を入力してください。','err');}
- const p={code:makeCode(),createdAt:Date.now(),item:$('item').value.trim(),size:$('size').value,weight:$('weight').value,area:$('area').value,fee:feeValue(),express:$('express').checked,fragile:$('fragile').checked,fromName:$('fromName').value.trim(),fromAddr:$('fromAddr').value.trim(),toName:$('toName').value.trim(),toAddr:$('toAddr').value.trim(),memo:$('memo').value.trim()};
- const all=parcels();all.unshift(p);saveParcels(all);
- const email=$('shipEmail').value.trim()||(JSON.parse(localStorage.getItem('hakospeedAccount')||'null')||{}).email||'';
- let recorded=false;
- try{const r=await gasGet({action:'transportOrder',code:p.code,item:p.item,size:p.size,area:p.area,fee:p.fee,email:email});recorded=!!(r&&r.ok);}catch(e){}
- $('shipMsg').innerHTML='申込が完了しました。追跡コードはこちらです。輸送エクスペディから快速发货への引継ぎまで、すべての状況を追跡できます。荷急運輸でも同じコードで追えます。'+(recorded?'サーバーにも記録しました。':'<br>※サーバーに繋がらなかったため、この端末内にだけ記録しています。')+'<div class="code">'+p.code+'</div><button class="blue" style="width:100%;margin-top:10px" onclick="openTrack(\''+p.code+'\')">この荷物を追跡する</button>';
- $('shipMsg').className='msg ok';
-}
 function statusIndex(p){const mins=(Date.now()-p.createdAt)/60000;let idx=0;STATUS.forEach((s,i)=>{if(mins>=s[3])idx=i;});return idx;}
 function fmt(t){return new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderParcel(p,sourceNote){
  const idx=(typeof p.statusIndex==='number')?p.statusIndex:statusIndex(p);
- let h='<div class="card" style="box-shadow:none"><div class="code">'+esc(p.code)+'</div><p><b>'+esc(p.item)+'</b>（'+esc(p.size)+'サイズ）</p><p class="small">'+(p.fromName?'発送元：'+esc(p.fromName)+'／'+esc(p.fromAddr)+'<br>お届け先：'+esc(p.toName)+'／'+esc(p.toAddr)+'<br>':'')+'料金：¥'+Number(p.fee).toLocaleString()+'<br>申込：'+fmt(p.createdAt)+(sourceNote?'<br>'+esc(sourceNote):'')+'</p><div class="timeline">';
+ let h='<div class="card" style="box-shadow:none"><div class="code">'+esc(p.code)+'</div><p><b>'+esc(p.item)+'</b>（'+esc(p.size)+'サイズ）</p><p class="small">'+(p.fromName?'発送元：'+esc(p.fromName)+'／'+esc(p.fromAddr)+'<br>お届け先：'+esc(p.toName)+'／'+esc(p.toAddr)+'<br>':'')+(p.fee?'料金：¥'+Number(p.fee).toLocaleString()+'<br>':'')+'受託：'+fmt(p.createdAt)+(sourceNote?'<br>'+esc(sourceNote):'')+'</p><div class="timeline">';
  let lastCompany='';
  STATUS.forEach((s,i)=>{if(s[0]!==lastCompany){lastCompany=s[0];h+='<h3 style="margin:6px 0 12px">'+esc(s[0])+(s[0]==='快速发货'?'（配送業者）':'（輸送会社）')+'</h3>';}const when=p.createdAt+s[3]*60000;const cls=i<idx?'done':(i===idx?'now':'');const state=i<=idx?fmt(when):'予定 '+fmt(when);h+='<div class="event '+cls+'"><div class="dot"></div><div><b>'+(i<5?(i+1):(i-4))+'. '+s[1]+'</b><div class="small">'+s[2]+'<br>'+state+'</div></div></div>';});
- h+='</div><p class="small">追跡コードはメールでも受け取れます。荷急運輸でも同じコードで、輸送エクスペディから快速发货までのすべての状況を追えます。</p><input id="trackMail" type="email" placeholder="メールアドレス"><button class="blue" style="width:100%;margin-top:8px" onclick="mailCode(\''+p.code+'\')">追跡コードをメールで受け取る</button><div id="mailMsg" class="msg"></div></div>';
+ h+='</div>';
+ if(idx>=4){const ks=ksfdCode(p.code);
+  h+='<div class="card" style="box-shadow:none;background:#eef8ff" data-auto-mail="'+ks+'" data-mail-kind="delivery">'
+  +'<p><b>配送業者「快速发货」に引き渡しが完了しました。</b></p>'
+  +'<p class="small">配送業者の追跡コードはこちらです。このコードで快速发货の状況（集荷→送货中（配達）→完了（完成））を追跡できます。快速发货も追跡のみで、発送はできません。</p>'
+  +'<div class="code">'+ks+'</div>'
+  +'<button class="blue" style="width:100%;margin-top:10px" onclick="openTrack(\''+ks+'\')">快速发货の状況を追跡する</button>'
+  +mailBoxHtml(ks,'delivery','配送業者の追跡コード')+'</div>';}
+ h+='<p class="small">追跡番号はメールでも受け取れます。荷急運輸でも同じコードで、輸送エクスペディから快速发货までのすべての状況を追えます。</p>'
+  +mailBoxHtml(p.code,'exped','輸送エクスペディの追跡番号')+'</div>';
  return h;
 }
-async function mailCode(code){const em=document.getElementById('trackMail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return msg('mailMsg','メールアドレスを入力してください。','err');try{const r=await gasGet({action:'sendTrackCode',email:em,code:code});msg('mailMsg',r.ok?'追跡コードをメールで送りました。':'送信に失敗しました。',r.ok?'ok':'err');}catch(e){msg('mailMsg','送信に失敗しました。通信を確認してください。','err');}}
+function mailCode(code,kind){const inp=document.getElementById('mail-'+code);
+ sendTrackCodeMail(code,kind||'',inp?inp.value.trim():'',false);}
 function openTrack(code){showPage('track');$('trackCode').value=code;searchTrack();}
 async function searchTrack(){
  const code=$('trackCode').value.trim().toUpperCase();
- if(!/^WQPUER\d{9}$/.test(code)){$('trackResult').innerHTML='';return msg('trackMsg','追跡コードはWQPUER＋数字9桁です。番号を確認してください。','err');}
+ const em=$('trackEmail').value.trim();
+ if(em)localStorage.setItem('hakospeedMail',em);
+ if(/^KSFD\d{9}$/.test(code)){
+  const local=parcels().find(x=>ksfdCode(x.code)===code);
+  $('trackMsg').className='msg';
+  if(local){$('trackResult').innerHTML=renderParcel(local,'配送業者「快速发货」のコードから表示しています。');}
+  else{$('trackResult').innerHTML='<div class="card" style="box-shadow:none"><div class="code">'+esc(code)+'</div>'
+   +'<p><b>配送業者「快速发货」の追跡コードです。</b></p>'
+   +'<p class="small">快速发货の状況は「集荷 → 送货中（配達）→ 完了（完成）」です。快速发货は追跡のみで、発送はできません。一続きの状況は輸送エクスペディの追跡番号（WQPUER）で確認できます。</p>'
+   +mailBoxHtml(code,'delivery','配送業者の追跡コード')+'</div>';}
+  autoMailNewCodes();return;}
+ if(!/^WQPUER\d{9}$/.test(code)){$('trackResult').innerHTML='';return msg('trackMsg','追跡コードはWQPUER＋数字9桁、またはKSFD＋数字9桁です。番号を確認してください。','err');}
  msg('trackMsg','サーバーで状況を確認しています…');
  try{
   const r=await gasGet({action:'transportTrack',code:code});
-  if(r&&r.ok){$('trackMsg').className='msg';$('trackResult').innerHTML=renderParcel(r,'サーバー（スプレッドシート）の記録を表示しています。');return;}
+  if(r&&r.ok){$('trackMsg').className='msg';$('trackResult').innerHTML=renderParcel(r,'サーバー（スプレッドシート）の記録を表示しています。');autoMailNewCodes();return;}
   throw new Error((r&&r.message)||'not found');
  }catch(e){
   const p=parcels().find(x=>x.code===code);
-  if(p){$('trackMsg').className='msg';$('trackResult').innerHTML=renderParcel(p,'サーバーで確認できなかったため、この端末内の記録を表示しています。');return;}
+  if(p){$('trackMsg').className='msg';$('trackResult').innerHTML=renderParcel(p,'サーバーで確認できなかったため、この端末内の記録を表示しています。');autoMailNewCodes();return;}
   $('trackResult').innerHTML='';return msg('trackMsg','その追跡コードは見つかりませんでした。番号を確認してください。','err');
  }
 }
-function renderParcels(){const all=parcels();$('parcelList').innerHTML=all.length?all.map(p=>'<button style="width:100%;text-align:left;margin:6px 0" onclick="openTrack(\''+p.code+'\')">'+p.code+'　'+esc(p.item)+'　・　'+STATUS[statusIndex(p)][0]+'・'+STATUS[statusIndex(p)][1]+'</button>').join(''):'<p class="small">まだ申込した荷物はありません。発送申込から始めてください。</p>';}
+function renderParcels(){const all=parcels();$('parcelList').innerHTML=all.length?all.map(p=>'<button style="width:100%;text-align:left;margin:6px 0" onclick="openTrack(\''+p.code+'\')">'+p.code+'　'+esc(p.item)+'　・　'+STATUS[statusIndex(p)][0]+'・'+STATUS[statusIndex(p)][1]+'</button>').join(''):'<p class="small">まだ追跡した荷物はありません。追跡番号を入力してください。</p>';}
 async function gasGet(d){const r=await fetch(GAS_URL+'?'+new URLSearchParams(d));return r.json();}
 async function hash(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 let authDeadline=0,authTimerId=null,pending=null;
@@ -180,7 +190,7 @@ async function verifyAuth(){
  const code=$('authCode').value.trim();if(!/^\d{6}$/.test(code))return msg('accountMsg','6桁の認証コードを入力してください。','err');
  try{const r=await gasGet({action:'verifyCode',email:pending.email,code:code});if(!r||!r.ok)return msg('accountMsg',(r&&r.message)||'認証コードが違います。','err');
  localStorage.setItem('hakospeedAccount',JSON.stringify({nick:pending.nick,email:pending.email,passHash:pending.passHash,verified:true}));
- localStorage.setItem('hakospeedLogin',pending.email);renderAccount();msg('accountMsg','登録が完了しました。ログイン中です。発送申込へ進めます。');}
+ localStorage.setItem('hakospeedLogin',pending.email);renderAccount();msg('accountMsg','登録が完了しました。ログイン中です。追跡へ進めます。');}
  catch(e){msg('accountMsg','認証に失敗しました。通信を確認してもう一度お試しください。','err');}
 }
 async function login(){
@@ -198,5 +208,8 @@ function saveFile(){
  const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('hakospeedFile',JSON.stringify({name:f.name,type:f.type,size:f.size,data:reader.result,savedAt:Date.now()}));if(f.type.startsWith('image/')){$('filePreview').src=reader.result;$('filePreview').style.display='block';}msg('fileMsg','「'+f.name+'」をこの端末内に保存しました。外部へは送信していません。');}catch(e){msg('fileMsg','保存できませんでした。端末の空き容量を確認してください。','err');}};
  reader.readAsDataURL(f);
 }
-calc();renderParcels();renderAccount();
+renderParcels();renderAccount();
+if(savedMail())$('trackEmail').value=savedMail();
+const qCode=(new URLSearchParams(location.search).get('code')||'').toUpperCase();
+if(/^(WQPUER|KSFD)\d{9}$/.test(qCode))openTrack(qCode);
 </script></body></html>
