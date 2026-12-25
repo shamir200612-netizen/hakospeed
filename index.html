@@ -24,7 +24,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;
 .timeline{margin-top:14px}.event{display:grid;grid-template-columns:24px 1fr;gap:10px;position:relative;padding:0 0 18px}.event:before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:#cfeaf8}.event:last-child:before{display:none}
 .dot{width:24px;height:24px;border-radius:50%;background:#d7edf8;border:4px solid #fff;box-shadow:0 0 0 2px #b9dff2;z-index:1}.event.done .dot{background:#ffd93d}.event.now .dot{background:#19a7e8}
 .code{font-size:24px;font-weight:950;letter-spacing:.08em;text-align:center;background:#fff8cf;border:2px dashed #ffd93d;border-radius:16px;padding:14px;word-break:break-all}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(500px,calc(100% - 20px));background:rgba(255,255,255,.96);border:1px solid #dceef8;border-radius:22px;box-shadow:0 10px 30px rgba(0,70,110,.18);display:grid;grid-template-columns:repeat(3,1fr);padding:7px;z-index:10}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(500px,calc(100% - 20px));background:rgba(255,255,255,.96);border:1px solid #dceef8;border-radius:22px;box-shadow:0 10px 30px rgba(0,70,110,.18);display:grid;grid-template-columns:repeat(4,1fr);padding:7px;z-index:10}
 nav button{background:transparent;padding:9px 1px;border-radius:15px;font-size:12px;white-space:nowrap}nav button.on{background:#ffd93d;color:#17324a}
 .check{display:flex;gap:9px;align-items:center;background:#f7fcff;border:1px solid #dceef8;border-radius:14px;padding:12px;margin-top:10px;font-weight:800}.check input{width:22px;min-height:22px}
 img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
@@ -70,12 +70,27 @@ img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
  <button class="blue" style="width:100%;margin-top:12px" onclick="saveFile()">端末内に保存</button>
  <img id="filePreview" class="preview" alt="選択した画像のプレビュー"><div id="fileMsg" class="msg"></div></div>
 </section>
+
+<section id="page-admin" class="page">
+ <div class="card"><h2>輸送エクスペディ管理</h2><p class="guide">管理コードを入力すると、輸送一覧の確認とステータスの手動変更ができます。</p>
+ <div id="adminGate">
+ <label>管理コード</label><input id="adminCode" type="password" autocomplete="off" placeholder="管理コードを入力">
+ <button class="primary" style="width:100%;margin-top:12px" onclick="adminLogin()">管理画面を開く</button>
+ </div>
+ <div id="adminMain" style="display:none">
+ <label>検索（コード・品名）</label><input id="adminSearch" placeholder="WQPUER / 品名" oninput="renderAdmin()">
+ <div class="row" style="margin-top:10px"><button class="blue" onclick="loadAdmin()">一覧を更新</button><button onclick="adminLogout()">閉じる</button></div>
+ <div id="adminList" style="margin-top:12px"></div>
+ </div>
+ <div id="adminMsg" class="msg"></div></div>
+</section>
 </div>
 
 <nav>
 <button data-nav="home" class="on" onclick="showPage('home')">ホーム</button>
 <button data-nav="track" onclick="showPage('track')">追跡</button>
 <button data-nav="account" onclick="showPage('account')">アカウント</button>
+<button data-nav="admin" onclick="showPage('admin')">管理</button>
 </nav>
 
 <script>
@@ -112,8 +127,8 @@ async function sendTrackCodeMail(code,kind,email,auto){
  if(msgEl)msg('mailmsg-'+code,'メールを送信しています…');
  try{const r=await gasGet({action:'sendTrackCode',email:email,code:code,kind:kind||''});
   if(r&&r.ok){localStorage.setItem(sentKey,'1');if(msgEl)msg('mailmsg-'+code,'追跡番号 '+code+' をメールで送信しました。');return true;}
-  throw new Error('send failed');
- }catch(e){if(msgEl)msg('mailmsg-'+code,'メール送信に失敗しました。通信を確認して、もう一度お試しください。','err');return false;}}
+  throw new Error((r&&r.message)||'サーバーが送信を受け付けませんでした');
+ }catch(e){if(msgEl)msg('mailmsg-'+code,'メール送信に失敗しました。理由：'+e.message,'err');return false;}}
 /* 表示された新コードは、メール欄に入力があれば自動送信（同じコード・宛先は1回だけ） */
 function autoMailNewCodes(){
  document.querySelectorAll('[data-auto-mail]').forEach(el=>{
@@ -183,7 +198,7 @@ async function sendAuth(resend){
  if(!nick||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<6)return msg('accountMsg','ニックネーム、正しいメールアドレス、6文字以上のパスワードを入力してください。','err');
  pending={nick,email,passHash:await hash(pass)};
  try{const r=await gasGet({action:'sendCode',email:email,purpose:'register'});if(r&&r.ok===false)throw new Error(r.message||'送信失敗');startTimer();msg('accountMsg',(resend?'認証コードを再送信しました。':'認証コードをメールで送りました。')+'メールを確認して6桁コードを入力してください。');}
- catch(e){msg('accountMsg','認証コードの送信に失敗しました。通信を確認して再送信してください。','err');}
+ catch(e){msg('accountMsg','認証コードの送信に失敗しました。理由：'+e.message,'err');}
 }
 async function verifyAuth(){
  if(!pending)return msg('accountMsg','先に「認証コードを送る」を押してください。','err');
@@ -208,6 +223,51 @@ function saveFile(){
  const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('hakospeedFile',JSON.stringify({name:f.name,type:f.type,size:f.size,data:reader.result,savedAt:Date.now()}));if(f.type.startsWith('image/')){$('filePreview').src=reader.result;$('filePreview').style.display='block';}msg('fileMsg','「'+f.name+'」をこの端末内に保存しました。外部へは送信していません。');}catch(e){msg('fileMsg','保存できませんでした。端末の空き容量を確認してください。','err');}};
  reader.readAsDataURL(f);
 }
+
+/* ===== 管理 ===== */
+const ADMIN_HASH='9efa87de1011a323f301cbdd73574fafbe40ab04c8799ad55731313a214d752a';
+let adminListData=[],adminCodeSaved='';
+async function adminLogin(){
+ const code=$('adminCode').value;
+ if(!code)return msg('adminMsg','管理コードを入力してください。','err');
+ if(await hash(code)!==ADMIN_HASH)return msg('adminMsg','管理コードが違います。','err');
+ adminCodeSaved=code;sessionStorage.setItem('hakospeedAdmin',code);
+ $('adminGate').style.display='none';$('adminMain').style.display='block';
+ msg('adminMsg','管理画面を開きました。');loadAdmin();}
+function adminLogout(){adminCodeSaved='';sessionStorage.removeItem('hakospeedAdmin');
+ $('adminGate').style.display='block';$('adminMain').style.display='none';$('adminCode').value='';}
+async function loadAdmin(){
+ msg('adminMsg','輸送一覧を取得しています…');
+ try{const r=await gasGet({action:'transportList',adminCode:adminCodeSaved});
+  if(r&&r.ok){adminListData=r.list||[];renderAdmin();
+   msg('adminMsg','サーバー（スプレッドシート）の一覧です。'+adminListData.length+'件'+(typeof r.quotaRemaining==='number'?'／メール残り送信可能数：'+r.quotaRemaining+'通':''));return;}
+  throw new Error((r&&r.message)||'取得失敗');
+ }catch(e){
+  adminListData=parcels().map(p=>({code:p.code,item:p.item,size:p.size,fee:p.fee,createdAt:p.createdAt,statusIndex:statusIndex(p),manual:false}));
+  renderAdmin();
+  msg('adminMsg','サーバーから取得できなかったため、この端末内の記録を表示しています。理由：'+e.message,'err');}}
+function renderAdmin(){
+ const q=($('adminSearch').value||'').trim().toUpperCase();
+ const rows=adminListData.filter(p=>!q||String(p.code).toUpperCase().includes(q)||String(p.item||'').toUpperCase().includes(q));
+ $('adminList').innerHTML=rows.length?rows.map(p=>{
+  const idx=Math.min(Math.max(+p.statusIndex||0,0),7);
+  const opts=STATUS.map((s,i)=>'<option value="'+i+'"'+(i===idx?' selected':'')+'>'+s[0]+'・'+s[1]+'</option>').join('')
+   +'<option value="auto">自動進行に戻す</option>';
+  return '<div class="card" style="box-shadow:none;margin:10px 0"><div class="code" style="font-size:18px">'+esc(p.code)+'</div>'
+  +'<p class="small">'+esc(p.item||'')+(p.size?'（'+esc(p.size)+'サイズ）':'')+(p.fee?'／¥'+Number(p.fee).toLocaleString():'')
+  +'<br>受託：'+fmt(p.createdAt)+'／いま：<b>'+STATUS[idx][0]+'・'+STATUS[idx][1]+'</b>'+(p.manual?'（手動設定）':'（自動）')+'</p>'
+  +'<label>ステータスを手動変更</label><select id="adm-'+esc(p.code)+'">'+opts+'</select>'
+  +'<button class="blue" style="width:100%;margin-top:8px" onclick="adminUpdate(\''+esc(p.code)+'\')">このステータスに変更</button></div>';}).join('')
+ :'<p class="small">該当する輸送はありません。</p>';}
+async function adminUpdate(code){
+ const v=document.getElementById('adm-'+code).value;
+ try{const r=await gasGet({action:'transportUpdate',adminCode:adminCodeSaved,code:code,statusIndex:v});
+  if(r&&r.ok){msg('adminMsg',code+' のステータスを変更しました。');loadAdmin();return;}
+  throw new Error((r&&r.message)||'更新失敗');
+ }catch(e){msg('adminMsg','ステータス変更に失敗しました。理由：'+e.message,'err');}}
+if(sessionStorage.getItem('hakospeedAdmin')){adminCodeSaved=sessionStorage.getItem('hakospeedAdmin');
+ $('adminGate').style.display='none';$('adminMain').style.display='block';}
+
 renderParcels();renderAccount();
 if(savedMail())$('trackEmail').value=savedMail();
 const qCode=(new URLSearchParams(location.search).get('code')||'').toUpperCase();
