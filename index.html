@@ -165,8 +165,9 @@ function fmt(t){return new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderParcel(p,sourceNote){
  const idx=(typeof p.statusIndex==='number')?p.statusIndex:statusIndex(p);
- const dinfo=idx>=4?deliveryInfo(p.code):null;
- const stages=stagesFor(p.code,idx>=4);
+ const wq=p.parentCode||p.code;
+ const dinfo=idx>=4?deliveryInfo(wq):null;
+ const stages=stagesFor(wq,idx>=4);
  let h='<div class="card" style="box-shadow:none"><div class="code">'+esc(p.code)+'</div><p><b>'+esc(p.item)+'</b>（'+esc(p.size)+'サイズ）</p><p class="small">'+(p.fromName?'発送元：'+esc(p.fromName)+'／'+esc(p.fromAddr)+'<br>お届け先：'+esc(p.toName)+'／'+esc(p.toAddr)+'<br>':'')+(p.fee?'料金：¥'+Number(p.fee).toLocaleString()+'<br>':'')+'受託：'+fmt(p.createdAt)+(sourceNote?'<br>'+esc(sourceNote):'')+'</p><div class="timeline">';
  let lastCompany='';
  stages.forEach((s,i)=>{if(s[0]!==lastCompany){lastCompany=s[0];h+='<h3 style="margin:6px 0 12px">'+esc(s[0])+((s[0]==='快速发货'||s[0]==='日本中速'||s[0]==='配送業者')?'（配送業者）':'（輸送会社）')+'</h3>';}const when=p.createdAt+s[3]*60000;const cls=i<idx?'done':(i===idx?'now':'');const state=i<=idx?fmt(when):'予定 '+fmt(when);h+='<div class="event '+cls+'"><div class="dot"></div><div><b>'+(i<5?(i+1):(i-4))+'. '+s[1]+'</b><div class="small">'+s[2]+'<br>'+state+'</div></div></div>';});
@@ -198,8 +199,11 @@ async function searchTrack(){
    +'<div class="spinner" role="status" aria-label="読み込み中"></div>'
    +'<p><b>日本中速の状況を取得しています…</b></p>'
    +'<p class="small">配送業者「日本中速」の追跡コードです。しばらくお待ちください。</p></div>';
+  const fetchP=gasGet({action:'transportTrack',code:code}).catch(()=>null);
   await new Promise(r=>setTimeout(r,10000));
   if(seq!==trackSeq)return;
+  const srv=await fetchP;
+  if(srv&&srv.ok){$('trackResult').innerHTML=renderParcel(srv,'配送業者「日本中速」のコードから、サーバーの記録を表示しています。');autoMailNewCodes();return;}
   const local=parcels().find(x=>chusokuCode(x.code)===code);
   if(local){$('trackResult').innerHTML=renderParcel(local,'配送業者「日本中速」のコードから表示しています。');}
   else{$('trackResult').innerHTML='<div class="card" style="box-shadow:none"><div class="code">'+esc(code)+'</div>'
@@ -208,6 +212,8 @@ async function searchTrack(){
    +mailBoxHtml(code,'chusoku','配送業者の追跡コード')+'</div>';}
   autoMailNewCodes();return;}
  if(/^KSFD\d{9}$/.test(code)){
+  try{const srv=await gasGet({action:'transportTrack',code:code});
+   if(srv&&srv.ok){$('trackMsg').className='msg';$('trackResult').innerHTML=renderParcel(srv,'配送業者「快速发货」のコードから、サーバーの記録を表示しています。');autoMailNewCodes();return;}}catch(e){}
   const local=parcels().find(x=>ksfdCode(x.code)===code);
   $('trackMsg').className='msg';
   if(local){$('trackResult').innerHTML=renderParcel(local,'配送業者「快速发货」のコードから表示しています。');}
