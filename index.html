@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ハコスピード便 | 新しい輸送サービス</title>
+<title>輸送エクスペディ | 輸送サービス</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#eaf6ff,#fff 55%);color:#17324a;padding-bottom:92px}
 .wrap{max-width:520px;margin:auto;padding:16px}
@@ -30,13 +30,13 @@ nav button{background:transparent;padding:9px 1px;border-radius:15px;font-size:1
 img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
 @media(max-width:390px){.row,.grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(3,1fr)}nav button{font-size:11px}.wrap{padding:12px}}
 </style></head><body><div class="wrap">
-<header><div class="logo">ハコ<span>スピード</span>便</div><div class="badge">新しい輸送サービス</div></header>
+<header><div class="logo">輸送<span>エクスペディ</span></div><div class="badge">輸送サービス</div></header>
 
 <section id="page-home" class="page on">
- <div class="hero"><h1>送る。追える。<br>ぜんぶスマホで。</h1><p>発送申込から追跡番号の発行、配達状況の確認まで。迷わない案内つきで、かんたんに送れます。</p></div>
+ <div class="hero"><h1>送る。追える。<br>ぜんぶスマホで。</h1><p>輸送エクスペディが輸送し、配送業者「快速发货」へ引き渡します。輸送から配達完了まで、すべての状況を一続きで追跡できます。荷急運輸でも同じ追跡コードで追えます。</p></div>
  <div class="card"><h2>何をしますか？</h2><p class="guide">荷物を送るなら「発送申込」、送った荷物を見るなら「追跡」を選んでください。</p>
  <div class="grid"><button class="primary" onclick="showPage('ship')">📦 発送申込</button><button class="blue" onclick="showPage('track')">🔎 追跡する</button><button onclick="showPage('price')">💴 料金表</button><button onclick="showPage('account')">👤 アカウント</button></div></div>
- <div class="card"><h2>使い方</h2><div class="steps"><div class="step on">1<br>情報入力</div><div class="step">2<br>料金確認</div><div class="step">3<br>番号発行</div><div class="step">4<br>追跡</div></div><p class="small">荷急運輸で「輸送中」になると、こちらが輸送担当中になります。追跡番号はTREW0189＋数字6桁です。時間の経過に合わせて配達状況が自動で進みます。</p></div>
+ <div class="card"><h2>使い方</h2><div class="steps"><div class="step on">1<br>情報入力</div><div class="step">2<br>料金確認</div><div class="step">3<br>番号発行</div><div class="step">4<br>追跡</div></div><p class="small">輸送エクスペディ：①輸送受託 ②輸送先確定 ③輸送中 ④輸送完了 ⑤配送業者に引渡し。その後は配送業者「快速发货」：①集荷 ②送货中（配達） ③完了（完成）。追跡コードはWQPUER＋数字9桁で、荷急運輸でも追えます。</p></div>
 </section>
 
 <section id="page-ship" class="page">
@@ -59,7 +59,7 @@ img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
 
 <section id="page-track" class="page">
  <div class="card"><h2>荷物の追跡</h2><p class="guide">追跡番号を入力してください。申込した荷物は下の一覧からも開けます。</p>
- <label>追跡番号</label><input id="trackCode" placeholder="TREW0189123456" style="text-transform:uppercase">
+ <label>追跡番号</label><input id="trackCode" placeholder="WQPUER000000000" style="text-transform:uppercase">
  <button class="blue" style="width:100%;margin-top:12px" onclick="searchTrack()">追跡する</button><div id="trackMsg" class="msg"></div>
  <div id="trackResult"></div></div>
  <div class="card"><h2>申込した荷物</h2><div id="parcelList"></div></div>
@@ -108,36 +108,45 @@ const GAS_URL='https://script.google.com/macros/s/AKfycbxLj77EG5YHf1d--ONsfyz1t_
 const $=id=>document.getElementById(id);
 const BASE={S:{near:650,kanto:780,wide:900,far:980,remote:1350},M:{near:800,kanto:950,wide:1080,far:1180,remote:1600},L:{near:1000,kanto:1180,wide:1330,far:1450,remote:1950},LL:{near:1250,kanto:1450,wide:1630,far:1780,remote:2350}};
 const WEIGHT={1:0,2:150,3:350,4:600};
-const STATUS=[['受付完了','発送申込を受け付けました',0],['集荷済み','荷物を集荷しました',30],['仕分け中','配送センターで仕分けしています',120],['輸送担当中','荷急運輸から引き継ぎ、こちらが輸送を担当しています',360],['配達店に到着','配達店に到着しました',1080],['配達中','配達員がお届けに向かっています',1440],['配達完了','配達が完了しました',1560]];
+const STATUS=[
+['輸送エクスペディ','輸送受託','輸送エクスペディが輸送を受託しました',0],
+['輸送エクスペディ','輸送先確定','輸送先が確定しました',60],
+['輸送エクスペディ','輸送中','輸送先へ輸送しています',360],
+['輸送エクスペディ','輸送完了','輸送が完了しました',1080],
+['輸送エクスペディ','配送業者に引渡し','配送業者「快速发货」へ引き渡しました',1200],
+['快速发货','集荷','快速发货が荷物を集荷しました',1260],
+['快速发货','送货中（配達）','快速发货が配達しています',1440],
+['快速发货','完了（完成）','配達が完了しました',1560]];
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='page-'+p));document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('on',x.dataset.nav===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='track')renderParcels();}
 function msg(id,text,type){const e=$(id);e.textContent=text;e.className='msg '+(type||'ok');}
 function parcels(){try{return JSON.parse(localStorage.getItem('hakospeedParcels')||'[]')}catch(e){return[]}}
 function saveParcels(p){localStorage.setItem('hakospeedParcels',JSON.stringify(p));}
 function feeValue(){return BASE[$('size').value][$('area').value]+WEIGHT[$('weight').value]+($('express').checked?350:0)+($('fragile').checked?100:0);}
 function calc(){const f=feeValue();$('fee').textContent='¥'+f.toLocaleString();$('feeDetail').textContent='基本料金 ¥'+BASE[$('size').value][$('area').value].toLocaleString()+' ／ 重さ +¥'+WEIGHT[$('weight').value].toLocaleString()+' ／ 速達 +¥'+($('express').checked?350:0)+' ／ われもの +¥'+($('fragile').checked?100:0);}
-function makeCode(){let c;do{c='TREW0189'+String(Math.floor(100000+Math.random()*900000));}while(parcels().some(p=>p.code===c));return c;}
+function makeCode(){let c;do{c='WQPUER'+String(Math.floor(Math.random()*1000000000)).padStart(9,'0');}while(parcels().some(p=>p.code===c));return c;}
 function submitShip(){
  const req=[['item','品名'],['fromName','発送元のお名前'],['fromAddr','発送元の住所'],['toName','お届け先のお名前'],['toAddr','お届け先の住所']];
  for(const [id,label] of req){if(!$(id).value.trim())return msg('shipMsg',label+'を入力してください。','err');}
  const p={code:makeCode(),createdAt:Date.now(),item:$('item').value.trim(),size:$('size').value,weight:$('weight').value,area:$('area').value,fee:feeValue(),express:$('express').checked,fragile:$('fragile').checked,fromName:$('fromName').value.trim(),fromAddr:$('fromAddr').value.trim(),toName:$('toName').value.trim(),toAddr:$('toAddr').value.trim(),memo:$('memo').value.trim()};
  const all=parcels();all.unshift(p);saveParcels(all);
- $('shipMsg').innerHTML='申込が完了しました。輸送担当コードはこちらです。荷急運輸で輸送中になると、こちらが輸送担当中になります。<div class="code">'+p.code+'</div><button class="blue" style="width:100%;margin-top:10px" onclick="openTrack(\''+p.code+'\')">この荷物を追跡する</button>';
+ $('shipMsg').innerHTML='申込が完了しました。追跡コードはこちらです。輸送エクスペディから快速发货への引継ぎまで、すべての状況を追跡できます。荷急運輸でも同じコードで追えます。<div class="code">'+p.code+'</div><button class="blue" style="width:100%;margin-top:10px" onclick="openTrack(\''+p.code+'\')">この荷物を追跡する</button>';
  $('shipMsg').className='msg ok';
 }
-function statusIndex(p){const mins=(Date.now()-p.createdAt)/60000;let idx=0;STATUS.forEach((s,i)=>{if(mins>=s[2])idx=i;});return idx;}
+function statusIndex(p){const mins=(Date.now()-p.createdAt)/60000;let idx=0;STATUS.forEach((s,i)=>{if(mins>=s[3])idx=i;});return idx;}
 function fmt(t){return new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderParcel(p){
  const idx=statusIndex(p);
  let h='<div class="card" style="box-shadow:none"><div class="code">'+esc(p.code)+'</div><p><b>'+esc(p.item)+'</b>（'+esc(p.size)+'サイズ）</p><p class="small">発送元：'+esc(p.fromName)+'／'+esc(p.fromAddr)+'<br>お届け先：'+esc(p.toName)+'／'+esc(p.toAddr)+'<br>料金：¥'+Number(p.fee).toLocaleString()+'<br>申込：'+fmt(p.createdAt)+'</p><div class="timeline">';
- STATUS.forEach((s,i)=>{const when=p.createdAt+s[2]*60000;const cls=i<idx?'done':(i===idx?'now':'');const state=i<=idx?fmt(when):'予定 '+fmt(when);h+='<div class="event '+cls+'"><div class="dot"></div><div><b>'+s[0]+'</b><div class="small">'+s[1]+'<br>'+state+'</div></div></div>';});
- h+='</div><p class="small">輸送担当コードはメールでも受け取れます。</p><input id="trackMail" type="email" placeholder="メールアドレス"><button class="blue" style="width:100%;margin-top:8px" onclick="mailCode(\''+p.code+'\')">輸送担当コードをメールで受け取る</button><div id="mailMsg" class="msg"></div></div>';
+ let lastCompany='';
+ STATUS.forEach((s,i)=>{if(s[0]!==lastCompany){lastCompany=s[0];h+='<h3 style="margin:6px 0 12px">'+esc(s[0])+(s[0]==='快速发货'?'（配送業者）':'（輸送会社）')+'</h3>';}const when=p.createdAt+s[3]*60000;const cls=i<idx?'done':(i===idx?'now':'');const state=i<=idx?fmt(when):'予定 '+fmt(when);h+='<div class="event '+cls+'"><div class="dot"></div><div><b>'+(i<5?(i+1):(i-4))+'. '+s[1]+'</b><div class="small">'+s[2]+'<br>'+state+'</div></div></div>';});
+ h+='</div><p class="small">追跡コードはメールでも受け取れます。荷急運輸でも同じコードで、輸送エクスペディから快速发货までのすべての状況を追えます。</p><input id="trackMail" type="email" placeholder="メールアドレス"><button class="blue" style="width:100%;margin-top:8px" onclick="mailCode(\''+p.code+'\')">追跡コードをメールで受け取る</button><div id="mailMsg" class="msg"></div></div>';
  return h;
 }
-async function mailCode(code){const em=document.getElementById('trackMail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return msg('mailMsg','メールアドレスを入力してください。','err');try{const r=await gasGet({action:'sendTrackCode',email:em,code:code});msg('mailMsg',r.ok?'輸送担当コードをメールで送りました。':'送信に失敗しました。',r.ok?'ok':'err');}catch(e){msg('mailMsg','送信に失敗しました。通信を確認してください。','err');}}
+async function mailCode(code){const em=document.getElementById('trackMail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return msg('mailMsg','メールアドレスを入力してください。','err');try{const r=await gasGet({action:'sendTrackCode',email:em,code:code});msg('mailMsg',r.ok?'追跡コードをメールで送りました。':'送信に失敗しました。',r.ok?'ok':'err');}catch(e){msg('mailMsg','送信に失敗しました。通信を確認してください。','err');}}
 function openTrack(code){showPage('track');$('trackCode').value=code;searchTrack();}
 function searchTrack(){const code=$('trackCode').value.trim().toUpperCase();const p=parcels().find(x=>x.code===code);if(!p){$('trackResult').innerHTML='';return msg('trackMsg','その追跡番号は見つかりませんでした。番号を確認してください。','err');}$('trackMsg').className='msg';$('trackResult').innerHTML=renderParcel(p);}
-function renderParcels(){const all=parcels();$('parcelList').innerHTML=all.length?all.map(p=>'<button style="width:100%;text-align:left;margin:6px 0" onclick="openTrack(\''+p.code+'\')">'+p.code+'　'+esc(p.item)+'　・　'+STATUS[statusIndex(p)][0]+'</button>').join(''):'<p class="small">まだ申込した荷物はありません。発送申込から始めてください。</p>';}
+function renderParcels(){const all=parcels();$('parcelList').innerHTML=all.length?all.map(p=>'<button style="width:100%;text-align:left;margin:6px 0" onclick="openTrack(\''+p.code+'\')">'+p.code+'　'+esc(p.item)+'　・　'+STATUS[statusIndex(p)][0]+'・'+STATUS[statusIndex(p)][1]+'</button>').join(''):'<p class="small">まだ申込した荷物はありません。発送申込から始めてください。</p>';}
 async function gasGet(d){const r=await fetch(GAS_URL+'?'+new URLSearchParams(d));return r.json();}
 async function hash(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 let authDeadline=0,authTimerId=null,pending=null;
