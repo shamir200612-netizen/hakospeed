@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ハコスピード便 | 新しい輸送サービス</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#eaf6ff,#fff 55%);color:#17324a;padding-bottom:92px}
+.wrap{max-width:520px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 14px}
+.logo{font-size:24px;font-weight:900;letter-spacing:.02em;white-space:nowrap}.logo span{color:#0098d8}
+.badge{background:#fff3b0;border:1px solid #ffd93d;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#ffe45c,#fff2a8 55%,#bdeaff);border-radius:26px;padding:24px 20px;box-shadow:0 12px 30px rgba(0,120,180,.14)}
+.hero h1{margin:0 0 10px;font-size:clamp(25px,7vw,36px);line-height:1.18}.hero p{margin:0;line-height:1.7;font-weight:600}
+.card{background:#fff;border:1px solid #dceef8;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,90,140,.08)}
+h2{margin:0 0 8px;font-size:21px}h3{margin:18px 0 8px}.guide{background:#eef8ff;border-left:5px solid #19a7e8;border-radius:12px;padding:12px;line-height:1.65;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{border:0;border-radius:16px;padding:14px 12px;font-weight:900;font-size:15px;cursor:pointer;background:#eaf6ff;color:#075b83}
+button.primary{background:#ffd93d;color:#17324a;box-shadow:0 6px 16px rgba(255,190,0,.35)}button.blue{background:#19a7e8;color:#fff}button:active{transform:scale(.98)}
+label{display:block;font-weight:800;margin:14px 0 6px;font-size:14px}
+input,select,textarea{width:100%;min-height:50px;border:1.5px solid #c9e4f3;background:#f7fcff;border-radius:14px;padding:12px;font-size:16px;color:#17324a}
+textarea{min-height:76px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price{font-size:34px;font-weight:950;text-align:right}.small{font-size:13px;color:#5b7488;line-height:1.6}.msg{margin-top:12px;padding:12px;border-radius:12px;display:none;line-height:1.6;font-weight:700}.msg.ok{display:block;background:#e9fbeF;color:#087443}.msg.err{display:block;background:#fff0f0;color:#c62828}
+.page{display:none}.page.on{display:block}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.step{text-align:center;background:#eef8ff;border-radius:12px;padding:9px 2px;font-size:12px;font-weight:800}.step.on{background:#ffd93d}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #e3f0f8;text-align:left}th{background:#eef8ff}
+.timeline{margin-top:14px}.event{display:grid;grid-template-columns:24px 1fr;gap:10px;position:relative;padding:0 0 18px}.event:before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:#cfeaf8}.event:last-child:before{display:none}
+.dot{width:24px;height:24px;border-radius:50%;background:#d7edf8;border:4px solid #fff;box-shadow:0 0 0 2px #b9dff2;z-index:1}.event.done .dot{background:#ffd93d}.event.now .dot{background:#19a7e8}
+.code{font-size:24px;font-weight:950;letter-spacing:.08em;text-align:center;background:#fff8cf;border:2px dashed #ffd93d;border-radius:16px;padding:14px;word-break:break-all}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(500px,calc(100% - 20px));background:rgba(255,255,255,.96);border:1px solid #dceef8;border-radius:22px;box-shadow:0 10px 30px rgba(0,70,110,.18);display:grid;grid-template-columns:repeat(5,1fr);padding:7px;z-index:10}
+nav button{background:transparent;padding:9px 1px;border-radius:15px;font-size:12px;white-space:nowrap}nav button.on{background:#ffd93d;color:#17324a}
+.check{display:flex;gap:9px;align-items:center;background:#f7fcff;border:1px solid #dceef8;border-radius:14px;padding:12px;margin-top:10px;font-weight:800}.check input{width:22px;min-height:22px}
+img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
+@media(max-width:390px){.row,.grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(3,1fr)}nav button{font-size:11px}.wrap{padding:12px}}
+</style></head><body><div class="wrap">
+<header><div class="logo">ハコ<span>スピード</span>便</div><div class="badge">新しい輸送サービス</div></header>
+
+<section id="page-home" class="page on">
+ <div class="hero"><h1>送る。追える。<br>ぜんぶスマホで。</h1><p>発送申込から追跡番号の発行、配達状況の確認まで。迷わない案内つきで、かんたんに送れます。</p></div>
+ <div class="card"><h2>何をしますか？</h2><p class="guide">荷物を送るなら「発送申込」、送った荷物を見るなら「追跡」を選んでください。</p>
+ <div class="grid"><button class="primary" onclick="showPage('ship')">📦 発送申込</button><button class="blue" onclick="showPage('track')">🔎 追跡する</button><button onclick="showPage('price')">💴 料金表</button><button onclick="showPage('account')">👤 アカウント</button></div></div>
+ <div class="card"><h2>使い方</h2><div class="steps"><div class="step on">1<br>情報入力</div><div class="step">2<br>料金確認</div><div class="step">3<br>番号発行</div><div class="step">4<br>追跡</div></div><p class="small">荷急運輸で「輸送中」になると、こちらが輸送担当中になります。追跡番号はTREW0189＋数字6桁です。時間の経過に合わせて配達状況が自動で進みます。</p></div>
+</section>
+
+<section id="page-ship" class="page">
+ <div class="card"><h2>発送申込</h2><p class="guide">①荷物 → ②発送元 → ③お届け先 の順に入力してください。料金は入力に合わせて自動計算します。</p>
+ <h3>① 荷物の情報</h3>
+ <label>品名</label><input id="item" placeholder="例：本、衣類、食品">
+ <div class="row"><div><label>サイズ</label><select id="size" onchange="calc()"><option value="S">S（60サイズまで）</option><option value="M" selected>M（80サイズまで）</option><option value="L">L（100サイズまで）</option><option value="LL">LL（120サイズまで）</option></select></div>
+ <div><label>重さ</label><select id="weight" onchange="calc()"><option value="1">2kgまで</option><option value="2">5kgまで</option><option value="3">10kgまで</option><option value="4">15kgまで</option></select></div></div>
+ <label>お届けエリア</label><select id="area" onchange="calc()"><option value="near">近距離</option><option value="kanto" selected>関東・中部</option><option value="wide">関西・東北・北陸</option><option value="far">中国・四国・九州・北海道</option><option value="remote">沖縄・離島</option></select>
+ <label class="check"><input type="checkbox" id="express" onchange="calc()">速達（+350円）</label>
+ <label class="check"><input type="checkbox" id="fragile" onchange="calc()">われもの注意（+100円）</label>
+ <h3>② 発送元</h3><div class="row"><div><label>お名前</label><input id="fromName" placeholder="発送する人"></div><div><label>郵便番号</label><input id="fromZip" inputmode="numeric" placeholder="123-4567"></div></div>
+ <label>住所</label><input id="fromAddr" placeholder="都道府県・市区町村・番地">
+ <h3>③ お届け先</h3><div class="row"><div><label>お名前</label><input id="toName" placeholder="受け取る人"></div><div><label>郵便番号</label><input id="toZip" inputmode="numeric" placeholder="123-4567"></div></div>
+ <label>住所</label><input id="toAddr" placeholder="都道府県・市区町村・番地">
+ <label>メモ（任意）</label><textarea id="memo" placeholder="置き配希望など"></textarea>
+ <div class="card" style="box-shadow:none"><div class="small" id="feeDetail"></div><div class="price" id="fee">¥0</div></div>
+ <button class="primary" style="width:100%" onclick="submitShip()">この内容で申し込む</button><div id="shipMsg" class="msg"></div></div>
+</section>
+
+<section id="page-track" class="page">
+ <div class="card"><h2>荷物の追跡</h2><p class="guide">追跡番号を入力してください。申込した荷物は下の一覧からも開けます。</p>
+ <label>追跡番号</label><input id="trackCode" placeholder="TREW0189123456" style="text-transform:uppercase">
+ <button class="blue" style="width:100%;margin-top:12px" onclick="searchTrack()">追跡する</button><div id="trackMsg" class="msg"></div>
+ <div id="trackResult"></div></div>
+ <div class="card"><h2>申込した荷物</h2><div id="parcelList"></div></div>
+</section>
+
+<section id="page-price" class="page">
+ <div class="card"><h2>料金表</h2><p class="guide">基本料金はサイズとお届けエリアで決まります。重さ・速達・われもの注意は追加料金です。</p>
+ <table><tr><th>サイズ</th><th>近距離</th><th>関東・中部</th><th>遠距離</th></tr>
+ <tr><td>S</td><td>¥650</td><td>¥780</td><td>¥980〜</td></tr><tr><td>M</td><td>¥800</td><td>¥950</td><td>¥1,180〜</td></tr>
+ <tr><td>L</td><td>¥1,000</td><td>¥1,180</td><td>¥1,450〜</td></tr><tr><td>LL</td><td>¥1,250</td><td>¥1,450</td><td>¥1,780〜</td></tr></table>
+ <h3>追加料金</h3><table><tr><td>5kgまで</td><td>+¥150</td></tr><tr><td>10kgまで</td><td>+¥350</td></tr><tr><td>15kgまで</td><td>+¥600</td></tr><tr><td>速達</td><td>+¥350</td></tr><tr><td>われもの注意</td><td>+¥100</td></tr></table>
+ <button class="primary" style="width:100%;margin-top:16px" onclick="showPage('ship')">料金を計算して申し込む</button></div>
+</section>
+
+<section id="page-account" class="page">
+ <div class="card"><h2>アカウント作成</h2><p class="guide">ニックネーム・メールアドレス・パスワードを入力すると、認証コードをメールで送ります。コードは画面に表示されません。</p>
+ <div id="accountState" class="small"></div>
+ <label>ニックネーム</label><input id="nick" autocomplete="nickname">
+ <label>メールアドレス</label><input id="email" type="email" autocomplete="email">
+ <label>パスワード（6文字以上）</label><input id="pass" type="password" autocomplete="new-password">
+ <button class="primary" style="width:100%;margin-top:14px" onclick="sendAuth()">認証コードを送る</button>
+ <label>認証コード（6桁）</label><input id="authCode" inputmode="numeric" maxlength="6" placeholder="メールに届いた6桁">
+ <div class="small" id="authTimer"></div>
+ <div class="row" style="margin-top:10px"><button class="blue" onclick="verifyAuth()">認証して登録</button><button onclick="sendAuth(true)">再送信</button></div>
+ <button style="width:100%;margin-top:10px" onclick="login()">ログイン</button>
+ <button style="width:100%;margin-top:10px" onclick="logout()">ログアウト</button>
+ <div id="accountMsg" class="msg"></div></div>
+
+ <div class="card"><h2>安全なファイル送信</h2><p class="guide">画像（PNG・JPEG・WebP）またはPDF、2MBまで。外部へ送信せず、この端末内だけに保存します。</p>
+ <label>ファイルを選ぶ</label><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,application/pdf">
+ <button class="blue" style="width:100%;margin-top:12px" onclick="saveFile()">端末内に保存</button>
+ <img id="filePreview" class="preview" alt="選択した画像のプレビュー"><div id="fileMsg" class="msg"></div></div>
+</section>
+</div>
+
+<nav>
+<button data-nav="home" class="on" onclick="showPage('home')">ホーム</button>
+<button data-nav="ship" onclick="showPage('ship')">発送申込</button>
+<button data-nav="track" onclick="showPage('track')">追跡</button>
+<button data-nav="price" onclick="showPage('price')">料金表</button>
+<button data-nav="account" onclick="showPage('account')">アカウント</button>
+</nav>
+
+<script>
+const GAS_URL='https://script.google.com/macros/s/AKfycbxLj77EG5YHf1d--ONsfyz1t_ZEkiFQta4HvF76bQGggmYNqjTXGD7SYGVJylhsjMH7IQ/exec';
+const $=id=>document.getElementById(id);
+const BASE={S:{near:650,kanto:780,wide:900,far:980,remote:1350},M:{near:800,kanto:950,wide:1080,far:1180,remote:1600},L:{near:1000,kanto:1180,wide:1330,far:1450,remote:1950},LL:{near:1250,kanto:1450,wide:1630,far:1780,remote:2350}};
+const WEIGHT={1:0,2:150,3:350,4:600};
+const STATUS=[['受付完了','発送申込を受け付けました',0],['集荷済み','荷物を集荷しました',30],['仕分け中','配送センターで仕分けしています',120],['輸送担当中','荷急運輸から引き継ぎ、こちらが輸送を担当しています',360],['配達店に到着','配達店に到着しました',1080],['配達中','配達員がお届けに向かっています',1440],['配達完了','配達が完了しました',1560]];
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='page-'+p));document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('on',x.dataset.nav===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='track')renderParcels();}
+function msg(id,text,type){const e=$(id);e.textContent=text;e.className='msg '+(type||'ok');}
+function parcels(){try{return JSON.parse(localStorage.getItem('hakospeedParcels')||'[]')}catch(e){return[]}}
+function saveParcels(p){localStorage.setItem('hakospeedParcels',JSON.stringify(p));}
+function feeValue(){return BASE[$('size').value][$('area').value]+WEIGHT[$('weight').value]+($('express').checked?350:0)+($('fragile').checked?100:0);}
+function calc(){const f=feeValue();$('fee').textContent='¥'+f.toLocaleString();$('feeDetail').textContent='基本料金 ¥'+BASE[$('size').value][$('area').value].toLocaleString()+' ／ 重さ +¥'+WEIGHT[$('weight').value].toLocaleString()+' ／ 速達 +¥'+($('express').checked?350:0)+' ／ われもの +¥'+($('fragile').checked?100:0);}
+function makeCode(){let c;do{c='TREW0189'+String(Math.floor(100000+Math.random()*900000));}while(parcels().some(p=>p.code===c));return c;}
+function submitShip(){
+ const req=[['item','品名'],['fromName','発送元のお名前'],['fromAddr','発送元の住所'],['toName','お届け先のお名前'],['toAddr','お届け先の住所']];
+ for(const [id,label] of req){if(!$(id).value.trim())return msg('shipMsg',label+'を入力してください。','err');}
+ const p={code:makeCode(),createdAt:Date.now(),item:$('item').value.trim(),size:$('size').value,weight:$('weight').value,area:$('area').value,fee:feeValue(),express:$('express').checked,fragile:$('fragile').checked,fromName:$('fromName').value.trim(),fromAddr:$('fromAddr').value.trim(),toName:$('toName').value.trim(),toAddr:$('toAddr').value.trim(),memo:$('memo').value.trim()};
+ const all=parcels();all.unshift(p);saveParcels(all);
+ $('shipMsg').innerHTML='申込が完了しました。輸送担当コードはこちらです。荷急運輸で輸送中になると、こちらが輸送担当中になります。<div class="code">'+p.code+'</div><button class="blue" style="width:100%;margin-top:10px" onclick="openTrack(\''+p.code+'\')">この荷物を追跡する</button>';
+ $('shipMsg').className='msg ok';
+}
+function statusIndex(p){const mins=(Date.now()-p.createdAt)/60000;let idx=0;STATUS.forEach((s,i)=>{if(mins>=s[2])idx=i;});return idx;}
+function fmt(t){return new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderParcel(p){
+ const idx=statusIndex(p);
+ let h='<div class="card" style="box-shadow:none"><div class="code">'+esc(p.code)+'</div><p><b>'+esc(p.item)+'</b>（'+esc(p.size)+'サイズ）</p><p class="small">発送元：'+esc(p.fromName)+'／'+esc(p.fromAddr)+'<br>お届け先：'+esc(p.toName)+'／'+esc(p.toAddr)+'<br>料金：¥'+Number(p.fee).toLocaleString()+'<br>申込：'+fmt(p.createdAt)+'</p><div class="timeline">';
+ STATUS.forEach((s,i)=>{const when=p.createdAt+s[2]*60000;const cls=i<idx?'done':(i===idx?'now':'');const state=i<=idx?fmt(when):'予定 '+fmt(when);h+='<div class="event '+cls+'"><div class="dot"></div><div><b>'+s[0]+'</b><div class="small">'+s[1]+'<br>'+state+'</div></div></div>';});
+ h+='</div><p class="small">輸送担当コードはメールでも受け取れます。</p><input id="trackMail" type="email" placeholder="メールアドレス"><button class="blue" style="width:100%;margin-top:8px" onclick="mailCode(\''+p.code+'\')">輸送担当コードをメールで受け取る</button><div id="mailMsg" class="msg"></div></div>';
+ return h;
+}
+async function mailCode(code){const em=document.getElementById('trackMail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return msg('mailMsg','メールアドレスを入力してください。','err');try{const r=await gasGet({action:'sendTrackCode',email:em,code:code});msg('mailMsg',r.ok?'輸送担当コードをメールで送りました。':'送信に失敗しました。',r.ok?'ok':'err');}catch(e){msg('mailMsg','送信に失敗しました。通信を確認してください。','err');}}
+function openTrack(code){showPage('track');$('trackCode').value=code;searchTrack();}
+function searchTrack(){const code=$('trackCode').value.trim().toUpperCase();const p=parcels().find(x=>x.code===code);if(!p){$('trackResult').innerHTML='';return msg('trackMsg','その追跡番号は見つかりませんでした。番号を確認してください。','err');}$('trackMsg').className='msg';$('trackResult').innerHTML=renderParcel(p);}
+function renderParcels(){const all=parcels();$('parcelList').innerHTML=all.length?all.map(p=>'<button style="width:100%;text-align:left;margin:6px 0" onclick="openTrack(\''+p.code+'\')">'+p.code+'　'+esc(p.item)+'　・　'+STATUS[statusIndex(p)][0]+'</button>').join(''):'<p class="small">まだ申込した荷物はありません。発送申込から始めてください。</p>';}
+async function gasGet(d){const r=await fetch(GAS_URL+'?'+new URLSearchParams(d));return r.json();}
+async function hash(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+let authDeadline=0,authTimerId=null,pending=null;
+function startTimer(){clearInterval(authTimerId);authDeadline=Date.now()+5*60*1000;const tick=()=>{const left=Math.max(0,authDeadline-Date.now());$('authTimer').textContent=left?'認証コードの残り有効時間：'+Math.floor(left/60000)+'分'+String(Math.floor(left%60000/1000)).padStart(2,'0')+'秒':'認証コードの有効期限が切れました。再送信してください。';if(!left)clearInterval(authTimerId);};tick();authTimerId=setInterval(tick,1000);}
+async function sendAuth(resend){
+ const nick=$('nick').value.trim(),email=$('email').value.trim(),pass=$('pass').value;
+ if(!nick||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<6)return msg('accountMsg','ニックネーム、正しいメールアドレス、6文字以上のパスワードを入力してください。','err');
+ pending={nick,email,passHash:await hash(pass)};
+ try{const r=await gasGet({action:'sendCode',email:email,purpose:'register'});if(r&&r.ok===false)throw new Error(r.message||'送信失敗');startTimer();msg('accountMsg',(resend?'認証コードを再送信しました。':'認証コードをメールで送りました。')+'メールを確認して6桁コードを入力してください。');}
+ catch(e){msg('accountMsg','認証コードの送信に失敗しました。通信を確認して再送信してください。','err');}
+}
+async function verifyAuth(){
+ if(!pending)return msg('accountMsg','先に「認証コードを送る」を押してください。','err');
+ const code=$('authCode').value.trim();if(!/^\d{6}$/.test(code))return msg('accountMsg','6桁の認証コードを入力してください。','err');
+ try{const r=await gasGet({action:'verifyCode',email:pending.email,code:code});if(!r||!r.ok)return msg('accountMsg',(r&&r.message)||'認証コードが違います。','err');
+ localStorage.setItem('hakospeedAccount',JSON.stringify({nick:pending.nick,email:pending.email,passHash:pending.passHash,verified:true}));
+ localStorage.setItem('hakospeedLogin',pending.email);renderAccount();msg('accountMsg','登録が完了しました。ログイン中です。発送申込へ進めます。');}
+ catch(e){msg('accountMsg','認証に失敗しました。通信を確認してもう一度お試しください。','err');}
+}
+async function login(){
+ const email=$('email').value.trim(),pass=$('pass').value;const a=JSON.parse(localStorage.getItem('hakospeedAccount')||'null');
+ if(!a||a.email!==email||a.passHash!==await hash(pass))return msg('accountMsg','メールアドレスまたはパスワードが違います。未登録の場合はアカウント作成から始めてください。','err');
+ localStorage.setItem('hakospeedLogin',email);renderAccount();msg('accountMsg','ログインしました。');
+}
+function logout(){localStorage.removeItem('hakospeedLogin');renderAccount();msg('accountMsg','ログアウトしました。');}
+function renderAccount(){const a=JSON.parse(localStorage.getItem('hakospeedAccount')||'null');const loginEmail=localStorage.getItem('hakospeedLogin');$('accountState').textContent=a?(loginEmail===a.email?a.nick+' さんでログイン中です。':'登録済みです。ログインしてください。'):'まだアカウントがありません。';}
+function saveFile(){
+ const f=$('fileInput').files[0];if(!f)return msg('fileMsg','ファイルを選んでください。','err');
+ const ok=['image/png','image/jpeg','image/webp','application/pdf'].includes(f.type);
+ if(!ok)return msg('fileMsg','画像（PNG・JPEG・WebP）またはPDFだけ保存できます。','err');
+ if(f.size>2*1024*1024)return msg('fileMsg','2MBまでのファイルにしてください。','err');
+ const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('hakospeedFile',JSON.stringify({name:f.name,type:f.type,size:f.size,data:reader.result,savedAt:Date.now()}));if(f.type.startsWith('image/')){$('filePreview').src=reader.result;$('filePreview').style.display='block';}msg('fileMsg','「'+f.name+'」をこの端末内に保存しました。外部へは送信していません。');}catch(e){msg('fileMsg','保存できませんでした。端末の空き容量を確認してください。','err');}};
+ reader.readAsDataURL(f);
+}
+calc();renderParcels();renderAccount();
+</script></body></html>
