@@ -31,13 +31,14 @@ nav button{background:transparent;padding:9px 1px;border-radius:15px;font-size:1
 .check{display:flex;gap:9px;align-items:center;background:#f7fcff;border:1px solid #dceef8;border-radius:14px;padding:12px;margin-top:10px;font-weight:800}.check input{width:22px;min-height:22px}
 img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
 @media(max-width:390px){.row,.grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(3,1fr)}nav button{font-size:11px}.wrap{padding:12px}}
+nav button[data-nav="account"],nav button[data-page="account"]{font-size:10px;line-height:1.25;padding-left:0;padding-right:0}
 </style></head><body><div class="wrap">
 <header><div class="logo">輸送<span>エクスペディ</span></div><div class="badge">中間追跡業者</div></header>
 
 <section id="page-home" class="page on">
  <div class="hero"><h1>輸送の途中を、<br>一続きで追える。</h1><p>輸送エクスペディは中間追跡業者です。ここから発送はできません。荷急運輸で発送された荷物が「輸送中」になると輸送業者は輸送エクスペディに変更され、新しい追跡番号（WQPUER＋数字9桁）が自動で作成されます。</p></div>
  <div class="card"><h2>何をしますか？</h2><p class="guide">追跡番号（WQPUER／配送業者コードKSFD・WQYIOXRY）を入力して、状況を確認してください。新しい追跡番号は画面に表示され、メールでも送信されます。</p>
- <div class="grid"><button class="primary" onclick="showPage('track')">🔎 追跡する</button><button class="blue" onclick="showPage('account')">👤 アカウント</button></div></div>
+ <div class="grid"><button class="primary" onclick="showPage('track')">🔎 追跡する</button><button class="blue" onclick="showPage('account')">👤 オールポートアカウント</button></div></div>
  <div class="card"><h2>流れ</h2><div class="steps"><div class="step on">荷急運輸<br>発送</div><div class="step">輸送中<br>WQPUER発行</div><div class="step">輸送完了<br>引渡し</div><div class="step">配送業者<br>配達</div></div>
  <p class="small">輸送エクスペディ：①輸送受託 ②輸送先確定 ③輸送中 ④輸送完了 ⑤配送業者に引渡し。引渡しが完了すると配送業者の追跡コード（快速发货KSFD＋数字9桁／日本中速WQYIOXRY＋数字13桁）が表示され、メールでも送信されます。その後は配送業者「快速发货」：①集荷 ②送货中（配達） ③完了（完成）、または配送業者「日本中速」：①集荷 ②配達中 ③配達完了。どちらも追跡のみで、発送はできません。追跡は荷急運輸でもできます。</p></div>
 </section>
@@ -54,7 +55,7 @@ img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
 
 
 <section id="page-account" class="page">
- <div class="card"><h2>アカウント作成</h2><p class="guide">ニックネーム・メールアドレス・パスワードを入力すると、認証コードをメールで送ります。コードは画面に表示されません。</p>
+ <div class="card"><h2>オールポートアカウント作成</h2><p class="guide">オールポートアカウントは全サイト共通です。サイトごとに別々に作る必要はありません。ニックネーム・メールアドレス・パスワードを入力すると、認証コードをメールで送ります。コードは画面に表示されません。</p>
  <div id="accountState" class="small"></div>
  <label>ニックネーム</label><input id="nick" autocomplete="nickname">
  <label>メールアドレス</label><input id="email" type="email" autocomplete="email">
@@ -91,7 +92,7 @@ img.preview{max-width:100%;border-radius:14px;margin-top:10px;display:none}
 <nav>
 <button data-nav="home" class="on" onclick="showPage('home')">ホーム</button>
 <button data-nav="track" onclick="showPage('track')">追跡</button>
-<button data-nav="account" onclick="showPage('account')">アカウント</button>
+<button data-nav="account" onclick="showPage('account')">オールポート<br>アカウント</button>
 <button data-nav="admin" onclick="showPage('admin')">管理</button>
 </nav>
 
@@ -269,11 +270,11 @@ async function verifyAuth(){
 }
 async function login(){
  const email=$('email').value.trim(),pass=$('pass').value;const a=JSON.parse(localStorage.getItem('hakospeedAccount')||'null');
- if(!a||a.email!==email||a.passHash!==await hash(pass))return msg('accountMsg','メールアドレスまたはパスワードが違います。未登録の場合はアカウント作成から始めてください。','err');
+ if(!a||a.email!==email||a.passHash!==await hash(pass))return msg('accountMsg','メールアドレスまたはパスワードが違います。未登録の場合はオールポートアカウント作成から始めてください。','err');
  localStorage.setItem('hakospeedLogin',email);renderAccount();msg('accountMsg','ログインしました。');
 }
 function logout(){localStorage.removeItem('hakospeedLogin');renderAccount();msg('accountMsg','ログアウトしました。');}
-function renderAccount(){const a=JSON.parse(localStorage.getItem('hakospeedAccount')||'null');const loginEmail=localStorage.getItem('hakospeedLogin');$('accountState').textContent=a?(loginEmail===a.email?a.nick+' さんでログイン中です。':'登録済みです。ログインしてください。'):'まだアカウントがありません。';}
+function renderAccount(){const a=JSON.parse(localStorage.getItem('hakospeedAccount')||'null');const loginEmail=localStorage.getItem('hakospeedLogin');$('accountState').textContent=a?(loginEmail===a.email?a.nick+' さんでログイン中です。':'登録済みです。ログインしてください。'):'まだオールポートアカウントがありません。';}
 function saveFile(){
  const f=$('fileInput').files[0];if(!f)return msg('fileMsg','ファイルを選んでください。','err');
  const ok=['image/png','image/jpeg','image/webp','application/pdf'].includes(f.type);
