@@ -113,16 +113,19 @@ function derivedCode(prefix,seed){let h=2166136261;const s=prefix+":"+String(see
  h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;
  return prefix+String((h>>>0)%1000000000).padStart(9,'0');}
 function ksfdCode(wq){return derivedCode('KSFD',wq);}
-/* 配達業者は決定的ハッシュで50/50分岐（荷急運輸側と同じ方式・同じ結果） */
+/* 配達業者は決定的ハッシュで可交付库存公司33%／快速发货34%／日本中速33%分岐（荷急運輸側と同じ方式・同じ結果） */
 function hash32(s){let h=2166136261;const t=String(s).toUpperCase();
  for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}
  h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return h>>>0;}
 function chusokuCode(wq){return 'WQYIOXRY'+String(hash32('chusoku1:'+wq)%10000000).padStart(7,'0')+String(hash32('chusoku2:'+wq)%1000000).padStart(6,'0');}
-function deliveryInfo(wq){return hash32('branch:'+wq)%2===0
- ?{company:'快速发货',code:ksfdCode(wq),kind:'delivery',flow:'集荷→送货中（配達）→完了（完成）'}
- :{company:'日本中速',code:chusokuCode(wq),kind:'chusoku',flow:'集荷→配達中→配達完了'};}
+function deliveryInfo(wq){const r=hash32('branch:'+wq)%100;
+ if(r<33)return{company:'可交付库存公司',code:derivedCode('KJKC',wq),kind:'kejiaofu',flow:'配送業者引き継ぎ→確定→在途中→交出→快速发货・日本中速へ引き継ぎ→配達業者名表示→完全的',site:'kejiaofu'};
+ if(r<67)return{company:'快速发货',code:ksfdCode(wq),kind:'delivery',flow:'集荷→送货中（配達）→完了（完成）',site:'kaisoku'};
+ return{company:'日本中速',code:chusokuCode(wq),kind:'chusoku',flow:'集荷→配達中→配達完了',site:'chusoku'};}
+function finalInfo(kjkc){return hash32('final:'+kjkc)%2===0?{company:'快速发货',code:ksfdCode(kjkc),kind:'delivery',site:'kaisoku'}:{company:'日本中速',code:chusokuCode(kjkc),kind:'chusoku',site:'chusoku'};}
 /* 引渡し前は業者名を伏せて「配送業者」と表示し、引渡し以降に該当業者を表示 */
-function stagesFor(wq,revealed){const d=deliveryInfo(wq);
+function stagesFor(wq,revealed,serverStages){if(serverStages&&serverStages.length)return serverStages.map(x=>[x[0],x[1],x[0]+'・'+x[1],0]);const d=deliveryInfo(wq);
+ if(d.kind==='kejiaofu'&&revealed){const f=finalInfo(d.code);return STATUS.slice(0,5).concat([['可交付库存公司','配送業者引き継ぎ','可交付库存公司へ引き継ぎました',1200],['可交付库存公司','確定','確定しました',1560],['可交付库存公司','在途中','輸送中です',2160],['可交付库存公司','交出','交出しました',2880],['可交付库存公司','快速发货・日本中速へ引き継ぎ','最終配達業者へ引き継ぎました',3240],[f.company,'配達業者名表示：'+f.company+'（集荷）','配達業者は'+f.company+'です',3240],[f.company,f.kind==='chusoku'?'配達中':'送货中（配達）','配達しています',0],['可交付库存公司','完全的','配達が完了しました',0]]);}
  const comp=revealed?d.company:'配送業者';
  const tail=!revealed
   ?[['配送業者','集荷','配送業者が荷物を集荷しました',1260],['配送業者','配達中','配送業者が配達しています',1440],['配送業者','配達完了','配達が完了しました',1560]]
@@ -160,17 +163,18 @@ function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.t
 function msg(id,text,type){const e=$(id);e.textContent=text;e.className='msg '+(type||'ok');}
 function parcels(){try{return JSON.parse(localStorage.getItem('hakospeedParcels')||'[]')}catch(e){return[]}}
 function saveParcels(p){localStorage.setItem('hakospeedParcels',JSON.stringify(p));}
-function statusIndex(p){const mins=(Date.now()-p.createdAt)/60000;let idx=0;STATUS.forEach((s,i)=>{if(mins>=s[3])idx=i;});return idx;}
+/* エクスペディは引渡し(4)まで自動。配送業者の集荷以降は管理画面の手動変更でのみ進む */
+function statusIndex(p){const mins=(Date.now()-p.createdAt)/60000;let idx=0;STATUS.slice(0,5).forEach((s,i)=>{if(mins>=s[3])idx=i;});return idx;}
 function fmt(t){return new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderParcel(p,sourceNote){
- const idx=(typeof p.statusIndex==='number')?p.statusIndex:statusIndex(p);
+ const idx=Math.min((typeof p.statusIndex==='number')?p.statusIndex:statusIndex(p),((p.stages&&p.stages.length)||8)-1);
  const wq=p.parentCode||p.code;
- const dinfo=idx>=4?deliveryInfo(wq):null;
- const stages=stagesFor(wq,idx>=4);
+ const stages=stagesFor(wq,idx>=4,p.stages);
+ const dinfo=idx>=4?(p.deliveryCode?{company:p.deliveryCompany,code:p.deliveryCode,kind:p.deliveryKind,flow:p.deliveryKind==='kejiaofu'?'配送業者引き継ぎ→確定→在途中→交出→快速发货・日本中速へ引き継ぎ→配達業者名表示→完全的':'',site:p.deliveryKind==='kejiaofu'?'kejiaofu':p.deliveryKind==='chusoku'?'chusoku':'kaisoku'}:deliveryInfo(wq)):null;
  let h='<div class="card" style="box-shadow:none"><div class="code">'+esc(p.code)+'</div><p><b>'+esc(p.item)+'</b>（'+esc(p.size)+'サイズ）</p><p class="small">'+(p.fromName?'発送元：'+esc(p.fromName)+'／'+esc(p.fromAddr)+'<br>お届け先：'+esc(p.toName)+'／'+esc(p.toAddr)+'<br>':'')+(p.fee?'料金：¥'+Number(p.fee).toLocaleString()+'<br>':'')+'受託：'+fmt(p.createdAt)+(sourceNote?'<br>'+esc(sourceNote):'')+'</p><div class="timeline">';
  let lastCompany='';
- stages.forEach((s,i)=>{if(s[0]!==lastCompany){lastCompany=s[0];h+='<h3 style="margin:6px 0 12px">'+esc(s[0])+((s[0]==='快速发货'||s[0]==='日本中速'||s[0]==='配送業者')?'（配送業者）':'（輸送会社）')+'</h3>';}const when=p.createdAt+s[3]*60000;const cls=i<idx?'done':(i===idx?'now':'');const state=i<=idx?fmt(when):'予定 '+fmt(when);h+='<div class="event '+cls+'"><div class="dot"></div><div><b>'+(i<5?(i+1):(i-4))+'. '+s[1]+'</b><div class="small">'+s[2]+'<br>'+state+'</div></div></div>';});
+ stages.forEach((s,i)=>{if(s[0]!==lastCompany){lastCompany=s[0];h+='<h3 style="margin:6px 0 12px">'+esc(s[0])+((s[0]==='快速发货'||s[0]==='日本中速'||s[0]==='可交付库存公司'||s[0]==='配送業者')?'（配送業者）':'（輸送会社）')+'</h3>';}const when=p.createdAt+s[3]*60000;const cls=i<idx?'done':(i===idx?'now':'');const state=(stages.length>8&&i>=5&&i<=9)?(i<=idx?'自動で反映':'自動進行'):(i>=5?(i<=idx?'手動で更新':'配送業者の手動進行'):(i<=idx?fmt(when):'予定 '+fmt(when)));h+='<div class="event '+cls+'"><div class="dot"></div><div><b>'+(stages.length>8?i+1:(i<5?(i+1):(i-4)))+'. '+s[1]+'</b><div class="small">'+s[2]+'<br>'+state+'</div></div></div>';});
  h+='</div>';
  if(dinfo){
   h+='<div class="card" style="box-shadow:none;background:#eef8ff" data-auto-mail="'+dinfo.code+'" data-mail-kind="'+dinfo.kind+'">'
@@ -211,6 +215,15 @@ async function searchTrack(){
    +'<p class="small">日本中速の状況は「集荷 → 配達中 → 配達完了」です。日本中速は追跡のみで、発送はできません。一続きの状況は輸送エクスペディの追跡番号（WQPUER）で確認できます。</p>'
    +mailBoxHtml(code,'chusoku','配送業者の追跡コード')+'</div>';}
   autoMailNewCodes();return;}
+ if(/^KJKC\d{9}$/.test(code)){
+  $('trackMsg').className='msg';
+  $('trackResult').innerHTML='<div class="card" style="box-shadow:none;text-align:center"><div class="code">'+esc(code)+'</div><div class="spinner" role="status" aria-label="読み込み中"></div><p><b>可交付库存公司の状況を取得しています…</b></p><p class="small">ここは時間がほんとにかかります。追跡だけで13秒かかります。あと <b id="kjkcLeft">13</b> 秒</p><div style="height:12px;background:#eef8ff;border-radius:999px;overflow:hidden"><div id="kjkcBar" style="height:100%;width:0;background:linear-gradient(90deg,#ffd93d,#19a7e8)"></div></div></div>';
+  const fetchP=gasGet({action:'transportTrack',code:code}).catch(()=>null);const started=Date.now();
+  await new Promise(res=>{const tick=()=>{const left=Math.max(0,13000-(Date.now()-started));const l=document.getElementById('kjkcLeft'),b=document.getElementById('kjkcBar');if(l)l.textContent=Math.ceil(left/1000);if(b)b.style.width=Math.min(100,(13000-left)/13000*100)+'%';if(left>0)setTimeout(tick,100);else res();};tick();});
+  if(seq!==trackSeq)return;const srv=await fetchP;
+  if(srv&&srv.ok){$('trackResult').innerHTML=renderParcel(srv,'配送業者「可交付库存公司」のコードから、サーバーの記録を表示しています。');}
+  else{$('trackResult').innerHTML='<div class="card" style="box-shadow:none"><div class="code">'+esc(code)+'</div><p><b>配送業者「可交付库存公司」の追跡コードです。</b></p><p class="small">配送業者引き継ぎ→確定→在途中→交出→快速发货・日本中速へ引き継ぎ→配達業者名表示→完全的。追跡のみで発送はできません。</p><p><a href="https://shamir200612-netizen.github.io/kejiaofu/?code='+esc(code)+'" target="_blank" rel="noopener">可交付库存公司で追跡する</a></p>'+mailBoxHtml(code,'kejiaofu','配送業者の追跡コード')+'</div>';}
+  autoMailNewCodes();return;}
  if(/^KSFD\d{9}$/.test(code)){
   try{const srv=await gasGet({action:'transportTrack',code:code});
    if(srv&&srv.ok){$('trackMsg').className='msg';$('trackResult').innerHTML=renderParcel(srv,'配送業者「快速发货」のコードから、サーバーの記録を表示しています。');autoMailNewCodes();return;}}catch(e){}
@@ -222,7 +235,7 @@ async function searchTrack(){
    +'<p class="small">快速发货の状況は「集荷 → 送货中（配達）→ 完了（完成）」です。快速发货は追跡のみで、発送はできません。一続きの状況は輸送エクスペディの追跡番号（WQPUER）で確認できます。</p>'
    +mailBoxHtml(code,'delivery','配送業者の追跡コード')+'</div>';}
   autoMailNewCodes();return;}
- if(!/^WQPUER\d{9}$/.test(code)){$('trackResult').innerHTML='';return msg('trackMsg','追跡コードはWQPUER＋数字9桁、KSFD＋数字9桁、または日本中速WQYIOXRY＋数字13桁です。番号を確認してください。','err');}
+ if(!/^WQPUER\d{9}$/.test(code)){$('trackResult').innerHTML='';return msg('trackMsg','追跡コードはWQPUER＋数字9桁、KJKC＋数字9桁、KSFD＋数字9桁、または日本中速WQYIOXRY＋数字13桁です。番号を確認してください。','err');}
  msg('trackMsg','サーバーで状況を確認しています…');
  try{
   const r=await gasGet({action:'transportTrack',code:code});
@@ -299,10 +312,10 @@ function renderAdmin(){
   const idx=Math.min(Math.max(+p.statusIndex||0,0),7);
   const cur=stagesFor(p.code,idx>=4)[idx];
   const opts=stagesFor(p.code,true).map((s,i)=>'<option value="'+i+'"'+(i===idx?' selected':'')+'>'+s[0]+'・'+s[1]+'</option>').join('')
-   +'<option value="auto">自動進行に戻す</option>';
+   +'<option value="auto">手動設定を解除（引渡しまで自動・集荷以降は手動）</option>';
   return '<div class="card" style="box-shadow:none;margin:10px 0"><div class="code" style="font-size:18px">'+esc(p.code)+'</div>'
   +'<p class="small">'+esc(p.item||'')+(p.size?'（'+esc(p.size)+'サイズ）':'')+(p.fee?'／¥'+Number(p.fee).toLocaleString():'')
-  +'<br>受託：'+fmt(p.createdAt)+'／いま：<b>'+cur[0]+'・'+cur[1]+'</b>'+(p.manual?'（手動設定）':'（自動）')+'</p>'
+  +'<br>受託：'+fmt(p.createdAt)+'／いま：<b>'+cur[0]+'・'+cur[1]+'</b>'+(p.manual?'（手動設定）':'（引渡しまで自動・集荷以降は手動）')+'</p>'
   +'<label>ステータスを手動変更</label><select id="adm-'+esc(p.code)+'">'+opts+'</select>'
   +'<button class="blue" style="width:100%;margin-top:8px" onclick="adminUpdate(\''+esc(p.code)+'\')">このステータスに変更</button></div>';}).join('')
  :'<p class="small">該当する輸送はありません。</p>';}
